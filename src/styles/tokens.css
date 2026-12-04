@@ -1,0 +1,34 @@
+:root {
+  /* Sunlit morning porcelain & botanical sage light palette */
+  --bg-page: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f1;
+  --bg-tile-light: #f4f7f4;
+  --bg-tile-alt: #e4ece6;
+  --bg-wall: #d6dfd8;
+
+  --ink-primary: #1a2421;
+  --ink-muted: #4d5d57;
+  --ink-on-accent: #ffffff;
+
+  --accent-primary: #246a5b;
+  --accent-primary-hover: #1c5549;
+  --accent-target-bg: #dff0e8;
+  --accent-target-ring: #246a5b;
+  --accent-active-bg: #fff1df;
+  --accent-active-ring: #d97736;
+  --accent-hint-ring: #2e7d6b;
+  --border-hairline: #dbe3dc;
+
+  /* 2 font families max, 3 body font sizes max */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --text-sub: 1.125rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  --radius-board: 18px;
+  --radius-tile: 11px;
+  --radius-control: 10px;
+}

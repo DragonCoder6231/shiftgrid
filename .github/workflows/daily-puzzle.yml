@@ -1,0 +1,44 @@
+name: Daily ShiftGrid Puzzle Update
+
+on:
+  schedule:
+    - cron: '5 5 * * *' # Runs daily at 05:05 UTC (12:05 AM EST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  append-daily-puzzle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate and verify new daily puzzle
+        env:
+          PUZZLE_DATE: ${{ env.PUZZLE_DATE }}
+        run: |
+          export PUZZLE_DATE=$(TZ=America/New_York date +'%Y-%m-%d')
+          npm run append-daily && npm test && npm run build
+
+      - name: Commit and push updated puzzle bank
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/game/puzzles.ts
+          if git diff --staged --quiet; then
+            echo "No puzzle changes to commit."
+          else
+            git commit -m "Add verified daily ShiftGrid puzzle ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
